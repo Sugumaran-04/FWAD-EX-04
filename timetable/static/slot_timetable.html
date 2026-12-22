@@ -1,0 +1,286 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slot Time Table</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f7fb;
+            color: #1f2937;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #1e3a8a;
+            font-size: 28px;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+
+        .header h2 {
+            color: #374151;
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .header p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #374151;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .info span {
+            background: #eef2ff;
+            padding: 8px 14px;
+            border-radius: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        th, td {
+            border: 1px solid #94a3b8;
+            padding: 12px 8px;
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        .day {
+            background-color: #dbeafe;
+            font-weight: bold;
+            color: #1e3a8a;
+            width: 110px;
+        }
+
+        .lunch {
+            background-color: #fde68a;
+            color: #92400e;
+            font-weight: bold;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            width: 50px;
+            letter-spacing: 2px;
+        }
+
+        .slot {
+            background-color: #f8fafc;
+        }
+
+        .slot:hover {
+            background-color: #e0f2fe;
+        }
+
+        .free {
+            color: #6b7280;
+            background-color: #f9fafb;
+            font-style: italic;
+        }
+
+        .lab {
+            background-color: #dcfce7;
+            color: #166534;
+            font-weight: 600;
+        }
+
+        .theory {
+            background-color: #e0e7ff;
+            color: #3730a3;
+            font-weight: 600;
+        }
+
+        .mentor {
+            background-color: #fce7f3;
+            color: #9d174d;
+            font-weight: 600;
+        }
+
+        .legend {
+            margin-top: 25px;
+        }
+
+        .legend h3 {
+            margin-bottom: 10px;
+            color: #1e3a8a;
+            font-size: 16px;
+        }
+
+        .legend-items {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 14px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .box {
+            width: 18px;
+            height: 18px;
+            border: 1px solid #94a3b8;
+            border-radius: 3px;
+        }
+
+        .footer {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        @media (max-width: 900px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 15px;
+                overflow-x: auto;
+            }
+            table {
+                font-size: 12px;
+                min-width: 900px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>SLOT TIME TABLE</h1>
+            <h2>Department of Computer Science and Engineering</h2>
+            <p>Academic Year: 2025 - 2026 (Even Semester)</p>
+        </div>
+
+        <div class="info">
+            <span><strong>Name:</strong> ____________________</span>
+            <span><strong>Register No:</strong> ____________________</span>
+            <span><strong>Year / Section:</strong> III / A</span>
+        </div>
+
+        <table>
+            <tr>
+                <th>Day / Time</th>
+                <th>8:00 - 9:00</th>
+                <th>9:00 - 10:00</th>
+                <th>10:00 - 11:00</th>
+                <th>11:00 - 12:00</th>
+                <th>12:00 - 1:00</th>
+                <th>1:00 - 2:00</th>
+                <th>2:00 - 3:00</th>
+                <th>3:00 - 4:00</th>
+            </tr>
+
+            <tr>
+                <td class="day">Monday</td>
+                <td class="theory">FWAD<br><small>A-301</small></td>
+                <td class="theory">DBMS<br><small>A-301</small></td>
+                <td class="theory">OS<br><small>A-302</small></td>
+                <td class="free">Free</td>
+                <td class="lunch" rowspan="5">LUNCH BREAK</td>
+                <td class="lab" colspan="2">FWAD Lab<br><small>Lab - 1</small></td>
+                <td class="mentor">Mentor Hour</td>
+            </tr>
+
+            <tr>
+                <td class="day">Tuesday</td>
+                <td class="theory">CN<br><small>A-304</small></td>
+                <td class="theory">SE<br><small>A-304</small></td>
+                <td class="theory">FWAD<br><small>A-301</small></td>
+                <td class="theory">DBMS<br><small>A-301</small></td>
+                <td class="theory">OS<br><small>A-302</small></td>
+                <td class="free">Free</td>
+                <td class="free">Free</td>
+            </tr>
+
+            <tr>
+                <td class="day">Wednesday</td>
+                <td class="lab" colspan="2">DBMS Lab<br><small>Lab - 2</small></td>
+                <td class="theory">CN<br><small>A-304</small></td>
+                <td class="theory">SE<br><small>A-304</small></td>
+                <td class="theory">FWAD<br><small>A-301</small></td>
+                <td class="theory">DBMS<br><small>A-301</small></td>
+                <td class="free">Library</td>
+            </tr>
+
+            <tr>
+                <td class="day">Thursday</td>
+                <td class="theory">OS<br><small>A-302</small></td>
+                <td class="theory">CN<br><small>A-304</small></td>
+                <td class="free">Free</td>
+                <td class="theory">SE<br><small>A-304</small></td>
+                <td class="lab" colspan="2">OS Lab<br><small>Lab - 3</small></td>
+                <td class="free">Free</td>
+            </tr>
+
+            <tr>
+                <td class="day">Friday</td>
+                <td class="theory">SE<br><small>A-304</small></td>
+                <td class="theory">FWAD<br><small>A-301</small></td>
+                <td class="theory">DBMS<br><small>A-301</small></td>
+                <td class="theory">CN<br><small>A-304</small></td>
+                <td class="theory">OS<br><small>A-302</small></td>
+                <td class="mentor">Seminar</td>
+                <td class="free">Sports</td>
+            </tr>
+        </table>
+
+        <div class="legend">
+            <h3>Legend</h3>
+            <div class="legend-items">
+                <div class="legend-item"><div class="box" style="background:#e0e7ff;"></div> Theory</div>
+                <div class="legend-item"><div class="box" style="background:#dcfce7;"></div> Lab</div>
+                <div class="legend-item"><div class="box" style="background:#fce7f3;"></div> Mentor / Activity</div>
+                <div class="legend-item"><div class="box" style="background:#f9fafb;"></div> Free</div>
+                <div class="legend-item"><div class="box" style="background:#fde68a;"></div> Lunch Break</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2026 Slot Time Table | Created using HTML and CSS</p>
+        </div>
+    </div>
+</body>
+</html>
